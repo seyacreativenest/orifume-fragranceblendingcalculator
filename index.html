@@ -188,19 +188,14 @@
         }
         
         .note-input-group {
-            display: flex;
-            flex-direction: column;
+            display: grid;
+            grid-template-columns: 2fr 1fr auto;
             gap: 8px;
+            align-items: center;
             margin-bottom: 10px;
             padding: 10px;
             background: #f8f9fa;
             border-radius: 6px;
-        }
-        
-        .note-input-row {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 8px;
         }
         
         input[type="number"] {
@@ -232,13 +227,24 @@
         }
         
         .btn-remove {
-            background: #dc3545;
-            padding: 6px 12px;
-            font-size: 12px;
+            background: transparent;
+            border: none;
+            padding: 8px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         
         .btn-remove:hover {
-            background: #c82333;
+            transform: scale(1.15);
+        }
+        
+        .trash-icon {
+            width: 20px;
+            height: 20px;
+            fill: #dc3545;
         }
         
         .error {
@@ -519,13 +525,15 @@
             noteDiv.className = 'note-input-group';
             noteDiv.id = noteId;
             noteDiv.innerHTML = `
-                <div class="note-input-row">
-                    <input type="text" placeholder="Nama note (contoh: Lavender)" 
-                           onchange="calculateFinal()" id="${noteId}_name">
-                    <input type="number" placeholder="%" min="0" max="100" 
-                           oninput="calculateFinal()" id="${noteId}_percent">
-                </div>
-                <button class="btn btn-small btn-remove" onclick="removeNote('${noteId}', '${category}')">✕ Hapus</button>
+                <input type="text" placeholder="Nama note (contoh: Lavender)" 
+                       onchange="calculateFinal()" id="${noteId}_name">
+                <input type="number" placeholder="%" min="0" max="100" 
+                       oninput="calculateFinal()" id="${noteId}_percent">
+                <button class="btn-remove" onclick="removeNote('${noteId}', '${category}')" title="Hapus">
+                    <svg class="trash-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 6h18v2H3V6zm2 3h14l-1 13H6L5 9zm5-7h4v2H10V2z"/>
+                    </svg>
+                </button>
             `;
             
             container.appendChild(noteDiv);
